@@ -28,7 +28,7 @@ Mit den beiden Kursen erwerben alle im eigenen Lerntempo Grundlagen zu KI in der
 | [n8n Quickstart (QS101)](https://learn.n8n.io/courses/course-v1:n8n+QS101+2026H2/about) (n8n Academy, kostenlos, englisch) | ca. 3 bis 5 Stunden, Workflows bis zum KI-Agenten | Teilnahmebescheinigung oder Badge der n8n Academy (bestanden ab 70 %) |
 
 1. Beide Kurse vollständig durcharbeiten.
-2. Die Nachweise bis Montag, 30.11.2026, in der Teamablage unter `00_Nachweise/<Nachname>/` ablegen.
+2. Die Nachweise bis Montag, 30.11.2026, in Moodle in der Aufgabe [Vorprüfungsleistung: Online-Kurse](https://moodle.hdm-stuttgart.de/mod/assign/view.php?id=436604) hochladen, als PDF oder Screenshot (zum Beispiel `Müller_KIOEV.pdf` und `Müller_QS101.pdf`).
 
 **Prüfen:** Je Person zwei Nachweise, Kurstitel und eigener Name sind lesbar.
 
