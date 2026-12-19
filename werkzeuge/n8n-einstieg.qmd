@@ -115,7 +115,7 @@ Der Typ ist wichtig. Steht `195` als String im Antrag, meldet der If-Knoten eine
 6. Als Prompt eintragen: `Fasse die folgende Mail in einem Satz zusammen. Nenne nur, was in der Mail steht.`
 7. Darunter `Mail: {{ $json.mail }}` ergänzen.
 8. Unten am Knoten auf das Plus bei „Model“ klicken und **Google Gemini Chat Model** wählen.
-9. Unter „Credential“ die Verbindung **Gemini g<n>** der Gruppe wählen. Kein eigenes Google-Konto eintragen.
+9. Unter „Credential“ die Verbindung **Gemini g<n>** der Gruppe wählen. Darin steht der [Schlüssel der Gruppe](n8n.qmd#schluessel).
 10. Den Workflow ausführen.
 
 **Prüfung:** Die Ausgabe enthält ein Feld `text` mit einem Satz. Der Satz enthält nichts, was nicht in der Mail steht. Zweimal ausführen und vergleichen: Der Wortlaut ändert sich, der Inhalt sollte gleich bleiben.
