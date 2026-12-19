@@ -60,7 +60,7 @@ Für jedes Beispiel gibt es eine JSON-Datei. So kommt sie in die eigene Instanz:
 
 Alternativ die Datei in einem Texteditor öffnen, alles kopieren und mit Strg+V oder Cmd+V auf der leeren Arbeitsfläche einfügen.
 
-Die Dateien enthalten keine Zugangsdaten. Knoten, die eine Verbindung brauchen (Gemini, Postgres), zeigen nach dem Import ein Warnsymbol. Den Knoten öffnen und unter „Credential“ die Verbindung der Gruppe wählen. Gibt es nur eine passende Verbindung, setzt n8n sie oft schon selbst ein.
+Die Dateien enthalten keine Zugangsdaten. Knoten, die eine Verbindung brauchen (Modell, Embeddings, Postgres), zeigen nach dem Import ein Warnsymbol. Den Knoten öffnen und unter „Credential“ die Verbindung der Gruppe wählen. Gibt es nur eine passende Verbindung, setzt n8n sie oft schon selbst ein.
 
 ## Beispiel 1: Hallo Welt {#hallo-welt}
 
@@ -103,26 +103,26 @@ Der Typ ist wichtig. Steht `195` als String im Antrag, meldet der If-Knoten eine
 
 [Datei: 02-wenn-dann.json](../material/n8n/02-wenn-dann.json){download="02-wenn-dann.json"}
 
-## Beispiel 3: Hallo Gemini {#hallo-gemini}
+## Beispiel 3: Hallo Modell {#hallo-modell}
 
 **Ziel:** Ein Sprachmodell einen Text bearbeiten lassen.
 
-1. Einen neuen Workflow „03 Hallo Gemini“ mit **Trigger manually** anlegen.
+1. Einen neuen Workflow „03 Hallo Modell“ mit **Trigger manually** anlegen.
 2. Einen Knoten **Edit Fields (Set)** „Mail“ mit dem Feld `mail` einfügen.
 3. Als Wert eine erfundene Mail an das Prüfungsamt eintragen, drei bis vier Sätze.
 4. Einen Knoten **Basic LLM Chain** anhängen und „Zusammenfassen“ nennen.
 5. Unter „Source for Prompt“ die Option „Define below“ wählen.
 6. Als Prompt eintragen: `Fasse die folgende Mail in einem Satz zusammen. Nenne nur, was in der Mail steht.`
 7. Darunter `Mail: {{ $json.mail }}` ergänzen.
-8. Unten am Knoten auf das Plus bei „Model“ klicken und **Google Gemini Chat Model** wählen.
-9. Unter „Credential“ die Verbindung **Gemini g<n>** der Gruppe wählen. Kein eigenes Google-Konto eintragen.
+8. Unten am Knoten auf das Plus bei „Model“ klicken und **OpenAI Chat Model** wählen.
+9. Unter „Credential“ die Verbindung **GPU g<n>** der Gruppe wählen. Bei „Model“ die Auswahl auf **By ID** stellen und `qwen3.8-27b` eintragen.
 10. Den Workflow ausführen.
 
 **Prüfung:** Die Ausgabe enthält ein Feld `text` mit einem Satz. Der Satz enthält nichts, was nicht in der Mail steht. Zweimal ausführen und vergleichen: Der Wortlaut ändert sich, der Inhalt sollte gleich bleiben.
 
 In der Datei ist das Modell voreingestellt, die Temperatur steht auf 0,2. Je niedriger die Temperatur, desto weniger schwanken die Antworten.
 
-[Datei: 03-hallo-gemini.json](../material/n8n/03-hallo-gemini.json){download="03-hallo-gemini.json"}
+[Datei: 03-hallo-modell.json](../material/n8n/03-hallo-modell.json){download="03-hallo-modell.json"}
 
 ## Beispiel 4: Aus Text werden Felder {#strukturiert}
 
@@ -286,7 +286,7 @@ Das Muster heißt **RAG** (Retrieval-Augmented Generation). Die Ordnung wird ein
 3. Einen Knoten **Edit Fields** „Ordnung“ anhängen, Feld `text` mit dem Text der Ordnung (siehe Datei).
 4. Einen Knoten **Postgres PGVector Store** anhängen, „Operation Mode“ auf „Insert Documents“, und „In Vektorspeicher“ nennen.
 5. Als Credential **Postgres g<n>** wählen und als „Table Name“ `ordnung_vektoren` eintragen.
-6. Am Anschluss „Embedding“ den Knoten **Embeddings Google Gemini** einfügen, Credential **Gemini g<n>**.
+6. Am Anschluss „Embedding“ den Knoten **Embeddings Ollama** einfügen, Credential **Ollama g<n>**, Modell `qwen3-embedding:0.6b`.
 7. Am Anschluss „Document“ den Knoten **Default Data Loader** einfügen. „Mode“ auf „Load Specific Data“ stellen, als Daten `{{ $json.text }}` eintragen.
 8. Im Loader „Text Splitting“ auf „Custom“ stellen und am Anschluss den Knoten **Recursive Character Text Splitter** einfügen: „Chunk Size“ 500, „Chunk Overlap“ 50.
 9. Den Workflow ausführen.
@@ -299,10 +299,10 @@ Das Muster heißt **RAG** (Retrieval-Augmented Generation). Die Ordnung wird ein
 2. Einen Knoten **Edit Fields** „Frage“ mit dem Feld `frage` einfügen, zum Beispiel: Bis wann kann ich von der Bachelorarbeit zurücktreten, und brauche ich dafür einen Grund?
 3. Einen Knoten **Question and Answer Chain** anhängen. „Source for Prompt“ auf „Define below“, als Prompt `{{ $json.frage }}`.
 4. Unter „Options“ eine „System Prompt Template“ eintragen: nur den Kontext nutzen, Paragrafen nennen, sonst „Dazu steht nichts in der Ordnung“ antworten. Der Platzhalter `{context}` muss darin stehen (siehe Datei).
-5. Am Anschluss „Model“ den Knoten **Google Gemini Chat Model** mit **Gemini g<n>** einfügen.
+5. Am Anschluss „Model“ den Knoten **OpenAI Chat Model** mit **GPU g<n>** einfügen, Modell **By ID** `qwen3.8-27b`.
 6. Am Anschluss „Retriever“ den Knoten **Vector Store Retriever** einfügen, „Limit“ 3.
 7. Am Retriever den Knoten **Postgres PGVector Store** einfügen („Retrieve Documents (As Vector Store for Chain/Tool)“), Credential **Postgres g<n>**, Tabelle `ordnung_vektoren`.
-8. Am Vector Store den Knoten **Embeddings Google Gemini** mit **Gemini g<n>** einfügen, dasselbe Modell wie in 9a.
+8. Am Vector Store den Knoten **Embeddings Ollama** mit **Ollama g<n>** einfügen, dasselbe Modell wie in 9a (`qwen3-embedding:0.6b`).
 9. Den Workflow ausführen.
 
 **Prüfung:** Die Antwort nennt zwei Wochen ohne Grund und danach nur aus wichtigem Grund, jeweils mit § 6. Dann eine Frage stellen, die die Ordnung nicht beantwortet, etwa nach dem Semesterbeitrag. Die Antwort lautet: „Dazu steht nichts in der Ordnung.“
@@ -324,13 +324,13 @@ In den Beispielen 1 bis 9 legt der Workflow die Reihenfolge fest. Ein **Agent** 
 3. Einen Knoten **AI Agent** anhängen und „Pruef-Agent“ nennen. „Source for Prompt“ auf „Define below“, als Prompt `{{ $json.auftrag }}`.
 4. Unter „Options“ eine „System Message“ eintragen: Rolle, Vorgehen in drei Schritten, Antwortformat, Grenzen (siehe Datei).
 5. Unter „Options“ zusätzlich „Max Iterations“ auf 6 setzen und „Return Intermediate Steps“ einschalten.
-6. Am Anschluss „Chat Model“ den Knoten **Google Gemini Chat Model** mit **Gemini g<n>** einfügen.
+6. Am Anschluss „Chat Model“ den Knoten **OpenAI Chat Model** mit **GPU g<n>** einfügen, Modell **By ID** `qwen3.8-27b`.
 7. Am Anschluss „Tool“ den Knoten **Postgres Tool** einfügen und `antrag_nachschlagen` nennen, Credential **Postgres g<n>**.
 8. Im Postgres Tool eine Beschreibung eintragen: Liest einen Antrag aus der Tabelle antraege. Eingabe: Antragsnummer wie A-001.
 9. Als Query `SELECT antrag_id, art, leistungspunkte FROM antraege WHERE antrag_id = $1;` eintragen.
 10. Unter „Options“ bei „Query Parameters“ den Wert `{{ $fromAI('antrag_id', 'Antragsnummer, zum Beispiel A-001', 'string') }}` eintragen.
 11. Am Anschluss „Tool“ einen zweiten Knoten **Postgres PGVector Store** einfügen, Operation Mode „Retrieve Documents (As Tool for AI Agent)“, Name `ordnung_durchsuchen`, Tabelle `ordnung_vektoren`, Limit 3.
-12. Daran den Knoten **Embeddings Google Gemini** mit **Gemini g<n>** einfügen.
+12. Daran den Knoten **Embeddings Ollama** mit **Ollama g<n>** und dem Modell `qwen3-embedding:0.6b` einfügen.
 13. Den Workflow ausführen.
 
 **Prüfung:** Unter „Logs“ zeigt der Agent zwei Werkzeugaufrufe: zuerst `antrag_nachschlagen` mit A-001, dann `ordnung_durchsuchen`. Das Ergebnis lautet „nicht zulässig“, weil A-001 195 statt 210 Leistungspunkte hat (§ 2). Das Praxissemester steht nicht in der Tabelle und erscheint als offene Prüfung, nicht als Mangel. Die Antwort endet mit „Die Entscheidung trifft die zuständige Person.“
@@ -365,7 +365,7 @@ Weitere Fälle stehen unter [Wenn ein Lauf nicht funktioniert](n8n.qmd#fehler).
 |---|---|
 | [01-hallo-welt.json](../material/n8n/01-hallo-welt.json){download="01-hallo-welt.json"} | Trigger, Edit Fields, Expression |
 | [02-wenn-dann.json](../material/n8n/02-wenn-dann.json){download="02-wenn-dann.json"} | If-Knoten mit fester Regel |
-| [03-hallo-gemini.json](../material/n8n/03-hallo-gemini.json){download="03-hallo-gemini.json"} | Basic LLM Chain mit Gemini |
+| [03-hallo-modell.json](../material/n8n/03-hallo-modell.json){download="03-hallo-modell.json"} | Basic LLM Chain mit dem HdM-Modell |
 | [04-strukturierte-antwort.json](../material/n8n/04-strukturierte-antwort.json){download="04-strukturierte-antwort.json"} | Structured Output Parser |
 | [05-hallo-formular.json](../material/n8n/05-hallo-formular.json){download="05-hallo-formular.json"} | n8n Form Trigger und Form Ending |
 | [06-hallo-webhook.json](../material/n8n/06-hallo-webhook.json){download="06-hallo-webhook.json"} | Webhook und Respond to Webhook (Mock) |

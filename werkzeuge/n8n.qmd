@@ -24,7 +24,7 @@ Eine Basic LLM Chain mit festem Prompt ist noch kein Agent. Für die meisten Ver
 
 1. Die Adresse der Gruppe öffnen: `https://ki-in-der-verwaltung.iuk.hdm-stuttgart.de/n8n-<n>/`, mit der Gruppennummer statt `<n>`. Alle Adressen stehen in der [Vorbereitung](../start.qmd#n8n).
 2. Mit dem Gruppenkonto anmelden (`verwaltung-g<n>@hdm-stuttgart.de` und das Passwort der Gruppe).
-3. Prüfen: Die Workflow-Übersicht erscheint. Unter „Credentials“ stehen „Postgres g<n>“ und „Gemini g<n>“.
+3. Prüfen: Die Workflow-Übersicht erscheint. Unter „Credentials“ stehen „Postgres g<n>“, „GPU g<n>“ und „Ollama g<n>“.
 
 Das Konto wird von der Gruppe gemeinsam genutzt. Die Adresse ist nur der Login-Name, es werden keine Mails dorthin verschickt.
 
@@ -56,7 +56,7 @@ Alle Werte sind erfunden. Beide Knoten verbinden, ausführen, Ausgabe prüfen: A
 
 Einen **If**-Knoten einfügen, „Mindestens 210 LP?“ nennen. Bedingung: `{{ $json.leistungspunkte }}` als Zahl größer oder gleich 210. Der Zweig `true` führt weiter zum Modell, der Zweig `false` zu einem Edit-Fields-Knoten „Nicht zulaessig“ mit `ergebnis = Voraussetzung Leistungspunkte nicht erfüllt`. Die feste Regel liegt vor dem Modell: Was eine Zahl entscheidet, prüft die Regel zuverlässiger als ein Modell.
 
-### 3. Modellschritt {#gemini}
+### 3. Modellschritt {#modell}
 
 Im Zweig `true` eine **Basic LLM Chain** einfügen, „Pruefuebersicht“ nennen. Prompt selbst definieren (Define below), Expression-Modus. Der Auftrag folgt dem [Prompt-Standard](einrichtung.qmd#prompt):
 
@@ -76,7 +76,7 @@ Prüfung: Nenne am Ende, welche Angaben fehlen oder unklar sind, statt sie zu
 ergänzen. Triff keine Entscheidung; die Entscheidung trifft die zuständige Person.
 ```
 
-Unter Chat Model den Knoten **Google Gemini Chat Model** verbinden und die Verbindung **Gemini g<n>** der Gruppe auswählen. Als Modell ein Flash-Modell einstellen; welches, wird in der Vorlesung genannt. Das eigene Google-Konto wird hier nicht eingetragen: Die Gemini-App und die Gemini-API sind getrennte Zugänge, die vorbereitete Verbindung läuft über ein Kontingent des Projekts.
+Unter Chat Model den Knoten **OpenAI Chat Model** verbinden und die Verbindung **GPU g<n>** der Gruppe auswählen. Bei „Model“ die Auswahl auf **By ID** stellen und `qwen3.8-27b` eintragen. Das ist das Sprachmodell der HdM: Es läuft auf einem Rechner mit Grafikkarte im Hochschulnetz, kostet nichts und hat kein Tageslimit. Alle Gruppen teilen sich das Modell, bei viel Betrieb dauern Antworten länger. Wer lieber mit Gemini arbeitet, legt in [Google AI Studio](https://aistudio.google.com/apikey) einen eigenen API-Schlüssel an und trägt ihn als Credential vom Typ „Google Gemini (PaLM) API“ ein. Im kostenlosen Kontingent gelten die Limits von Google, und alle in der Gruppe sehen und nutzen dieses Credential.
 
 Ausführen und die Ausgabe lesen. Die Platzhalter `{{ $json.feld }}` sind Feldzuordnungen aus dem vorherigen Knoten, keine Programmierung. In der Vorschau müssen die tatsächlichen Werte erscheinen.
 
@@ -121,7 +121,7 @@ Zum Testen in n8n „Listen for test event“ wählen und die Adresse im Browser
 Jede Gruppe hat eine eigene Postgres-Datenbank mit der Erweiterung pgvector. Die Verbindung **Postgres g<n>** ist im Konto hinterlegt. Zwei Einsatzzwecke:
 
 - **Mock-Daten:** Eine Tabelle mit erfundenen Anträgen oder Studierenden, die der Prototyp mit dem **Postgres**-Knoten liest. Der Coding-Agent erzeugt die SQL-Anweisungen zum Anlegen und Befüllen; ausgeführt werden sie in einem Postgres-Knoten.
-- **Wissenssuche über Dokumente:** Ordnungen, Merkblätter und Formulare (öffentliche oder erfundene) werden mit dem Knoten **PGVector Vector Store** abgelegt und per Ähnlichkeitssuche gefunden, damit das Modell mit der passenden Textstelle antwortet. Der Knoten legt die Tabelle `n8n_vectors` selbst an. Für Einbettungen den Knoten **Embeddings Google Gemini** mit der Gemini-Verbindung der Gruppe verwenden. Ein vollständiges Beispiel steht unter [Wissenssuche in einer Ordnung](n8n-einstieg.qmd#wissenssuche).
+- **Wissenssuche über Dokumente:** Ordnungen, Merkblätter und Formulare (öffentliche oder erfundene) werden mit dem Knoten **PGVector Vector Store** abgelegt und per Ähnlichkeitssuche gefunden, damit das Modell mit der passenden Textstelle antwortet. Der Knoten legt die Tabelle `n8n_vectors` selbst an. Für Einbettungen den Knoten **Embeddings Ollama** mit der Verbindung **Ollama g<n>** und dem Modell `qwen3-embedding:0.6b` verwenden. Ablegen und Suchen müssen dasselbe Embedding-Modell nutzen. Eine Tabelle, die mit einem anderen Modell gefüllt wurde, wird geleert und neu befüllt. Ein vollständiges Beispiel steht unter [Wissenssuche in einer Ordnung](n8n-einstieg.qmd#wissenssuche).
 
 Die Datenbank der Gruppe ist nur für die Gruppe sichtbar. Auch hier gilt: keine Realdaten.
 
@@ -130,7 +130,8 @@ Die Datenbank der Gruppe ist nur für die Gruppe sichtbar. Auch hier gilt: keine
 | Beobachtung | Nächster Prüfschritt |
 |---|---|
 | Seite lädt nicht, Zeitüberschreitung | VPN verbunden? Adresse mit `/n8n-<n>/` am Ende? |
-| Verbindung im Modellknoten fehlt | „Gemini g<n>“ aus der Liste wählen; keinen eigenen Schlüssel eintragen |
+| Verbindung im Modellknoten fehlt | Knoten **OpenAI Chat Model** mit „GPU g<n>“ verwenden |
+| Fehler 404 oder „model not found“ | Modell genau als `qwen3.8-27b` eintragen, Auswahl **By ID** |
 | Modell antwortet mit Fehler oder Kontingent | Fehlermeldung ohne Zugangsdaten notieren und im Coaching melden |
 | Leeres Feld im Prompt | Schreibweise des Feldes und Zuordnung im Antrag-Knoten prüfen |
 | Webhook antwortet nicht | Pfad mit Gruppenpräfix prüfen; Test-Adresse nur, solange „Listen for test event“ aktiv ist |
@@ -143,4 +144,4 @@ Wenn das Soll-Modell steht, kann der Coding-Agent einen ersten Workflow-Export d
 
 ## Technische Quellen
 
-[n8n-Dokumentation](https://docs.n8n.io/) · [KI in n8n](https://docs.n8n.io/build/integrate-ai) · [Basic LLM Chain](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.chainllm/) · [Google Gemini Chat Model](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatgooglegemini/) · [Vektoren und RAG in n8n](https://docs.n8n.io/build/integrate-ai/understand-ai-components/store-and-search-data-with-vectors) · [Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/) · [n8n Form Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger/)
+[n8n-Dokumentation](https://docs.n8n.io/) · [KI in n8n](https://docs.n8n.io/build/integrate-ai) · [Basic LLM Chain](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.chainllm/) · [OpenAI Chat Model](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/) · [Embeddings Ollama](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsollama/) · [Vektoren und RAG in n8n](https://docs.n8n.io/build/integrate-ai/understand-ai-components/store-and-search-data-with-vectors) · [Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/) · [n8n Form Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger/)

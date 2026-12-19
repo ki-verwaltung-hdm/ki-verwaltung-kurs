@@ -35,13 +35,13 @@
     },
     {
       "parameters": {
-        "content": "### Gemini (Chat Model)\nFormuliert die Antwort aus dem Kontext. Temperatur 0,2.",
+        "content": "### HdM-Modell (OpenAI Chat Model)\nFormuliert die Antwort aus dem Kontext. Temperatur 0,2.",
         "height": 210,
         "width": 260,
         "color": 5
       },
       "id": "98f33577-0b14-5c1b-b506-7448aff416c7",
-      "name": "Notiz Gemini",
+      "name": "Notiz HdM-Modell",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -83,7 +83,7 @@
     },
     {
       "parameters": {
-        "content": "### Embeddings (Gemini)\nRechnet die Frage in einen Vektor um, mit demselben Modell wie in 9a.",
+        "content": "### Embeddings (Ollama)\nRechnet die Frage in einen Vektor um, mit demselben Modell wie in 9a.",
         "height": 210,
         "width": 260,
         "color": 5
@@ -166,15 +166,19 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-3.1-flash-lite",
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "qwen3.8-27b"
+        },
         "options": {
           "temperature": 0.2
         }
       },
       "id": "7e83a5ad-eca0-5ec3-a686-a58c39ee07c3",
-      "name": "Gemini",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1,
+      "name": "HdM-Modell",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
       "position": [
         570,
         330
@@ -209,11 +213,11 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-embedding-001"
+        "model": "qwen3-embedding:0.6b"
       },
       "id": "93df5417-5a4b-51a7-8bc6-3d10f158bcd2",
       "name": "Embeddings",
-      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
       "typeVersion": 1,
       "position": [
         1440,
@@ -239,17 +243,6 @@
           {
             "node": "Antwort aus der Ordnung",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Gemini": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Antwort aus der Ordnung",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -283,6 +276,17 @@
           {
             "node": "Ordnung (Vektorspeicher)",
             "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HdM-Modell": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Antwort aus der Ordnung",
+            "type": "ai_languageModel",
             "index": 0
           }
         ]

@@ -51,7 +51,7 @@
     },
     {
       "parameters": {
-        "content": "### Embeddings (Gemini)\nRechnet Text in Vektoren um. Ablegen und Suchen müssen dasselbe Modell nutzen.\n\n**BPMN:** kein eigenes Element.",
+        "content": "### Embeddings (Ollama)\nRechnet Text in Vektoren um. Ablegen und Suchen müssen dasselbe Modell nutzen.\n\n**BPMN:** kein eigenes Element.",
         "height": 210,
         "width": 260,
         "color": 5
@@ -179,11 +179,11 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-embedding-001"
+        "model": "qwen3-embedding:0.6b"
       },
       "id": "b57d0116-300e-5d65-a6a6-f01fccf30c5a",
       "name": "Embeddings",
-      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
       "typeVersion": 1,
       "position": [
         900,
