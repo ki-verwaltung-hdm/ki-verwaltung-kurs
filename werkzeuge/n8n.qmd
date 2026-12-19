@@ -76,7 +76,17 @@ Prüfung: Nenne am Ende, welche Angaben fehlen oder unklar sind, statt sie zu
 ergänzen. Triff keine Entscheidung; die Entscheidung trifft die zuständige Person.
 ```
 
-Unter Chat Model den Knoten **Google Gemini Chat Model** verbinden und die Verbindung **Gemini g<n>** der Gruppe auswählen. Als Modell ein Flash-Modell einstellen; welches, wird in der Vorlesung genannt. Das eigene Google-Konto wird hier nicht eingetragen: Die Gemini-App und die Gemini-API sind getrennte Zugänge, die vorbereitete Verbindung läuft über ein Kontingent des Projekts.
+Unter Chat Model den Knoten **Google Gemini Chat Model** verbinden und die Verbindung **Gemini g<n>** der Gruppe auswählen. Als Modell ein Flash-Modell einstellen, zum Beispiel `gemini-3.1-flash-lite`. In der Verbindung steht der API-Schlüssel Ihrer Gruppe, siehe [Eigener Gemini-Schlüssel](#schluessel).
+
+#### Eigener Gemini-Schlüssel {#schluessel}
+
+1. In [Google AI Studio](https://aistudio.google.com/apikey) mit einem Google-Konto anmelden und mit „Create API key“ einen Schlüssel anlegen.
+2. In n8n unter **Credentials** die Verbindung **Gemini g<n>** öffnen.
+3. Im Feld **API Key** den Schlüssel eintragen und speichern. n8n prüft die Verbindung dabei.
+
+Die Verbindung nutzen alle in der Gruppe. Die Gruppe legt fest, wessen Schlüssel eingetragen wird. Im kostenlosen Kontingent gelten die Tageslimits von Google.
+
+**Sprachmodell der HdM:** Ohne eigenen Schlüssel den Knoten **OpenAI Chat Model** mit der Verbindung **GPU g<n>** verwenden und bei „Model“ unter **By ID** `qwen3.8-27b` eintragen. Es läuft im Hochschulnetz, kostet nichts und hat kein Tageslimit. Für Embeddings dient dann der Knoten **Embeddings Ollama** mit **Ollama g<n>** und dem Modell `qwen3-embedding:0.6b`.
 
 Ausführen und die Ausgabe lesen. Die Platzhalter `{{ $json.feld }}` sind Feldzuordnungen aus dem vorherigen Knoten, keine Programmierung. In der Vorschau müssen die tatsächlichen Werte erscheinen.
 
@@ -130,7 +140,8 @@ Die Datenbank der Gruppe ist nur für die Gruppe sichtbar. Auch hier gilt: keine
 | Beobachtung | Nächster Prüfschritt |
 |---|---|
 | Seite lädt nicht, Zeitüberschreitung | VPN verbunden? Adresse mit `/n8n-<n>/` am Ende? |
-| Verbindung im Modellknoten fehlt | „Gemini g<n>“ aus der Liste wählen; keinen eigenen Schlüssel eintragen |
+| Verbindung im Modellknoten fehlt | „Gemini g<n>“ aus der Liste wählen |
+| Fehler „API key not valid“ oder 403 | In „Gemini g<n>“ einen gültigen [eigenen Schlüssel](#schluessel) eintragen |
 | Modell antwortet mit Fehler oder Kontingent | Fehlermeldung ohne Zugangsdaten notieren und im Coaching melden |
 | Leeres Feld im Prompt | Schreibweise des Feldes und Zuordnung im Antrag-Knoten prüfen |
 | Webhook antwortet nicht | Pfad mit Gruppenpräfix prüfen; Test-Adresse nur, solange „Listen for test event“ aktiv ist |

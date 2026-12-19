@@ -77,7 +77,7 @@ Vor der Registrierung drei Punkte kennen:
 Wer das Abo nicht möchte, arbeitet mit dem kostenlosen Google-Konto. Pro Gruppe reicht ein Zugang zu Antigravity; die Gruppe entscheidet, wer ihn einrichtet.
 :::
 
-Für die Modellaufrufe in n8n wird **nicht** das eigene Google-Konto verwendet. Dort ist pro Gruppe eine vorbereitete Verbindung hinterlegt, siehe [n8n auf dem HdM-Server](werkzeuge/n8n.qmd#gemini).
+Für die Modellaufrufe in n8n trägt die Gruppe einen API-Schlüssel aus Google AI Studio in die vorhandene Verbindung „Gemini g<n>“ ein, siehe [Eigener Gemini-Schlüssel](werkzeuge/n8n.qmd#schluessel).
 
 ## n8n-Zugang der Gruppe {#n8n}
 
