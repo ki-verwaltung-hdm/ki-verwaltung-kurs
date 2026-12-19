@@ -1,5 +1,5 @@
 {
-  "name": "03 Hallo Modell",
+  "name": "03 Hallo Gemini",
   "nodes": [
     {
       "parameters": {
@@ -35,13 +35,13 @@
     },
     {
       "parameters": {
-        "content": "### HdM-Modell (OpenAI Chat Model)\nDas Modell hinter der Chain. Verbindung **GPU g<n>** der Gruppe wählen, Modell qwen3.8-27b.\n\n**BPMN:** kein eigenes Element. Gehört zum Modellschritt darüber.",
+        "content": "### Gemini (Chat Model)\nDas Modell hinter der Chain. Verbindung **Gemini g<n>** der Gruppe wählen, kein eigenes Konto.\n\n**BPMN:** kein eigenes Element. Gehört zum Modellschritt darüber.",
         "height": 210,
         "width": 260,
         "color": 5
       },
       "id": "7d5cbecd-bfd6-56e1-b86b-9d42e42faf68",
-      "name": "Notiz HdM-Modell",
+      "name": "Notiz Gemini",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -51,7 +51,7 @@
     },
     {
       "parameters": {
-        "content": "## Beispiel 3: Hallo Modell\nEin **Sprachmodell** fasst eine erfundene Mail zusammen.\n\n**Ausprobieren:** ausführen, zweimal. Der Wortlaut ändert sich, der Inhalt sollte gleich bleiben.\n\n**BPMN 2.0:** Rechteck mit Zahnrädern in der Bahn **KI-Agent**. Im Soll-Modell markiert genau dieses Symbol die Stelle, an der KI hilft.",
+        "content": "## Beispiel 3: Hallo Gemini\nEin **Sprachmodell** fasst eine erfundene Mail zusammen.\n\n**Ausprobieren:** ausführen, zweimal. Der Wortlaut ändert sich, der Inhalt sollte gleich bleiben.\n\n**BPMN 2.0:** Rechteck mit Zahnrädern in der Bahn **KI-Agent**. Im Soll-Modell markiert genau dieses Symbol die Stelle, an der KI hilft.",
         "height": 400,
         "width": 380,
         "color": 1
@@ -115,19 +115,15 @@
     },
     {
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "id",
-          "value": "qwen3.8-27b"
-        },
+        "modelName": "models/gemini-3.1-flash-lite",
         "options": {
           "temperature": 0.2
         }
       },
       "id": "b9123996-8df4-568d-b74d-1086d1c4e7a8",
-      "name": "HdM-Modell",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.2,
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
       "position": [
         660,
         330
@@ -157,7 +153,7 @@
         ]
       ]
     },
-    "HdM-Modell": {
+    "Gemini": {
       "ai_languageModel": [
         [
           {

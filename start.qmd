@@ -77,7 +77,7 @@ Vor der Registrierung drei Punkte kennen:
 Wer das Abo nicht möchte, arbeitet mit dem kostenlosen Google-Konto. Pro Gruppe reicht ein Zugang zu Antigravity; die Gruppe entscheidet, wer ihn einrichtet.
 :::
 
-Die Modellaufrufe in n8n laufen über das Sprachmodell der HdM. Die Verbindung dazu ist pro Gruppe hinterlegt, siehe [n8n auf dem HdM-Server](werkzeuge/n8n.qmd#modell).
+Für die Modellaufrufe in n8n wird **nicht** das eigene Google-Konto verwendet. Dort ist pro Gruppe eine vorbereitete Verbindung hinterlegt, siehe [n8n auf dem HdM-Server](werkzeuge/n8n.qmd#gemini).
 
 ## n8n-Zugang der Gruppe {#n8n}
 
@@ -93,7 +93,7 @@ Jede Gruppe hat eine eigene n8n-Instanz mit eigener Datenbank auf dem HdM-Server
 | Gruppe 6 | `https://ki-in-der-verwaltung.iuk.hdm-stuttgart.de/n8n-6/` |
 | Gruppe 7 | `https://ki-in-der-verwaltung.iuk.hdm-stuttgart.de/n8n-7/` |
 
-Im Konto liegen bereits drei Verbindungen: zur Gruppen-Datenbank (Postgres mit pgvector), zum Sprachmodell der HdM (GPU) und zum Embedding-Modell (Ollama). Sie werden in Workflows ausgewählt, nicht neu angelegt. Erste Schritte: [n8n auf dem HdM-Server](werkzeuge/n8n.qmd).
+Im Konto liegen bereits zwei Verbindungen: eine zur Gruppen-Datenbank (Postgres mit pgvector) und eine zum Sprachmodell (Gemini). Beide werden in Workflows ausgewählt, nicht neu angelegt. Erste Schritte: [n8n auf dem HdM-Server](werkzeuge/n8n.qmd).
 
 ![](images/projektumgebung.svg){.abbildung fig-alt="Notebook der Gruppe über HdM-Netz oder VPN zum HdM-Server mit sieben n8n-Instanzen und einer Postgres-Datenbank mit pgvector."}
 

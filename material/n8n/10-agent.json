@@ -35,13 +35,13 @@
     },
     {
       "parameters": {
-        "content": "### HdM-Modell (OpenAI Chat Model)\nDas Modell plant die Schritte und formuliert das Ergebnis.",
+        "content": "### Gemini (Chat Model)\nDas Modell plant die Schritte und formuliert das Ergebnis.",
         "height": 210,
         "width": 260,
         "color": 5
       },
       "id": "fd161cdd-316d-5871-9f21-894792aee0fe",
-      "name": "Notiz HdM-Modell",
+      "name": "Notiz Gemini",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -83,7 +83,7 @@
     },
     {
       "parameters": {
-        "content": "### Embeddings (Ollama)\nDasselbe Modell wie in 9a, sonst passen die Vektoren nicht zusammen.",
+        "content": "### Embeddings (Gemini)\nDasselbe Modell wie in 9a, sonst passen die Vektoren nicht zusammen.",
         "height": 210,
         "width": 260,
         "color": 5
@@ -168,19 +168,15 @@
     },
     {
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "id",
-          "value": "qwen3.8-27b"
-        },
+        "modelName": "models/gemini-3.1-flash-lite",
         "options": {
           "temperature": 0.2
         }
       },
       "id": "6ad73810-d923-5339-afe9-7bc2bd76ae0d",
-      "name": "HdM-Modell",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.2,
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
       "position": [
         450,
         330
@@ -224,11 +220,11 @@
     },
     {
       "parameters": {
-        "model": "qwen3-embedding:0.6b"
+        "modelName": "models/gemini-embedding-001"
       },
       "id": "d228fbbf-cf84-51b2-84cd-e46ab212e50e",
       "name": "Embeddings",
-      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
       "typeVersion": 1,
       "position": [
         1350,
@@ -254,6 +250,17 @@
           {
             "node": "Pruef-Agent",
             "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Pruef-Agent",
+            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -287,17 +294,6 @@
           {
             "node": "ordnung_durchsuchen",
             "type": "ai_embedding",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "HdM-Modell": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Pruef-Agent",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]

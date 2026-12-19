@@ -35,13 +35,13 @@
     },
     {
       "parameters": {
-        "content": "### HdM-Modell (OpenAI Chat Model)\nVerbindung **GPU g<n>** der Gruppe, Modell qwen3.8-27b. Temperatur 0,2 für ruhige Antworten.",
+        "content": "### Gemini (Chat Model)\nVerbindung **Gemini g<n>** der Gruppe. Temperatur 0,2 für ruhige Antworten.",
         "height": 210,
         "width": 260,
         "color": 5
       },
       "id": "3e027e9a-1c21-58ad-a51c-54be215c958a",
-      "name": "Notiz HdM-Modell",
+      "name": "Notiz Gemini",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -132,19 +132,15 @@
     },
     {
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "id",
-          "value": "qwen3.8-27b"
-        },
+        "modelName": "models/gemini-3.1-flash-lite",
         "options": {
           "temperature": 0.2
         }
       },
       "id": "d889fbaa-6d00-577b-ac7a-d2514b904433",
-      "name": "HdM-Modell",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.2,
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
       "position": [
         570,
         330
@@ -187,23 +183,23 @@
         ]
       ]
     },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Mail auswerten",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Format": {
       "ai_outputParser": [
         [
           {
             "node": "Mail auswerten",
             "type": "ai_outputParser",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "HdM-Modell": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Mail auswerten",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
