@@ -552,7 +552,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Als Prompt eintragen: <code>Fasse die folgende Mail in einem Satz zusammen. Nenne nur, was in der Mail steht.</code></li>
 <li>Darunter <code>Mail: {{ $json.mail }}</code> ergänzen.</li>
 <li>Unten am Knoten auf das Plus bei „Model“ klicken und <strong>Google Gemini Chat Model</strong> wählen.</li>
-<li>Unter „Credential“ die Verbindung <strong>Gemini g<n></n></strong> der Gruppe wählen. Kein eigenes Google-Konto eintragen.</li>
+<li>Unter „Credential“ die Verbindung <strong>Gemini g<n></n></strong> der Gruppe wählen. Darin steht der <a href="../werkzeuge/n8n.html#schluessel">Schlüssel der Gruppe</a>.</li>
 <li>Den Workflow ausführen.</li>
 </ol>
 <p><strong>Prüfung:</strong> Die Ausgabe enthält ein Feld <code>text</code> mit einem Satz. Der Satz enthält nichts, was nicht in der Mail steht. Zweimal ausführen und vergleichen: Der Wortlaut ändert sich, der Inhalt sollte gleich bleiben.</p>

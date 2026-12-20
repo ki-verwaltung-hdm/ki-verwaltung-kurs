@@ -459,8 +459,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>Prüfung: Nenne am Ende, welche Angaben fehlen oder unklar sind, statt sie zu</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ergänzen. Triff keine Entscheidung; die Entscheidung trifft die zuständige Person.</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Unter Chat Model den Knoten <strong>Google Gemini Chat Model</strong> verbinden und die Verbindung <strong>Gemini g<n></n></strong> der Gruppe auswählen. Als Modell ein Flash-Modell einstellen; welches, wird in der Vorlesung genannt. Das eigene Google-Konto wird hier nicht eingetragen: Die Gemini-App und die Gemini-API sind getrennte Zugänge, die vorbereitete Verbindung läuft über ein Kontingent des Projekts.</p>
+<p>Unter Chat Model den Knoten <strong>Google Gemini Chat Model</strong> verbinden und die Verbindung <strong>Gemini g<n></n></strong> der Gruppe auswählen. Als Modell ein Flash-Modell einstellen, zum Beispiel <code>gemini-3.1-flash-lite</code>. In der Verbindung steht der API-Schlüssel Ihrer Gruppe, siehe <a href="#schluessel">Eigener Gemini-Schlüssel</a>.</p>
+<section id="schluessel" class="level4">
+<h4 class="anchored" data-anchor-id="schluessel">Eigener Gemini-Schlüssel</h4>
+<ol type="1">
+<li>In <a href="https://aistudio.google.com/apikey">Google AI Studio</a> mit einem Google-Konto anmelden und mit „Create API key“ einen Schlüssel anlegen.</li>
+<li>In n8n unter <strong>Credentials</strong> die Verbindung <strong>Gemini g<n></n></strong> öffnen.</li>
+<li>Im Feld <strong>API Key</strong> den Schlüssel eintragen und speichern. n8n prüft die Verbindung dabei.</li>
+</ol>
+<p>Die Verbindung nutzen alle in der Gruppe. Die Gruppe legt fest, wessen Schlüssel eingetragen wird. Im kostenlosen Kontingent gelten die Tageslimits von Google.</p>
+<p><strong>Sprachmodell der HdM:</strong> Ohne eigenen Schlüssel den Knoten <strong>OpenAI Chat Model</strong> mit der Verbindung <strong>GPU g<n></n></strong> verwenden und bei „Model“ unter <strong>By ID</strong> <code>qwen3.8-27b</code> eintragen. Es läuft im Hochschulnetz, kostet nichts und hat kein Tageslimit. Für Embeddings dient dann der Knoten <strong>Embeddings Ollama</strong> mit <strong>Ollama g<n></n></strong> und dem Modell <code>qwen3-embedding:0.6b</code>.</p>
 <p>Ausführen und die Ausgabe lesen. Die Platzhalter <code>{ $json.feld }</code> sind Feldzuordnungen aus dem vorherigen Knoten, keine Programmierung. In der Vorschau müssen die tatsächlichen Werte erscheinen.</p>
+</section>
 </section>
 <section id="ergebnis-zur-freigabe" class="level3">
 <h3 class="anchored" data-anchor-id="ergebnis-zur-freigabe">4. Ergebnis zur Freigabe</h3>
@@ -507,10 +517,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="fehler" class="level2">
 <h2 class="anchored" data-anchor-id="fehler">Wenn ein Lauf nicht funktioniert</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Beobachtung</th>
@@ -524,25 +530,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>Verbindung im Modellknoten fehlt</td>
-<td>„Gemini g<n>“ aus der Liste wählen; keinen eigenen Schlüssel eintragen</n></td>
+<td>„Gemini g<n>“ aus der Liste wählen</n></td>
 </tr>
 <tr class="odd">
+<td>Fehler „API key not valid“ oder 403</td>
+<td>In „Gemini g<n>“ einen gültigen <a href="#schluessel">eigenen Schlüssel</a> eintragen</n></td>
+</tr>
+<tr class="even">
 <td>Modell antwortet mit Fehler oder Kontingent</td>
 <td>Fehlermeldung ohne Zugangsdaten notieren und im Coaching melden</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Leeres Feld im Prompt</td>
 <td>Schreibweise des Feldes und Zuordnung im Antrag-Knoten prüfen</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Webhook antwortet nicht</td>
 <td>Pfad mit Gruppenpräfix prüfen; Test-Adresse nur, solange „Listen for test event“ aktiv ist</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Postgres-Fehler „permission denied“</td>
 <td>Die Gruppe sieht nur die eigene Datenbank; Tabellenname und Schema prüfen</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Formal korrekt, fachlich falsch</td>
 <td>Regel, Prompt und Testfall vergleichen; der Fehler liegt meist im Kontext</td>
 </tr>
